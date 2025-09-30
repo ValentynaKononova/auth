@@ -1,9 +1,10 @@
-const users = [];
+let users = [];
 const user = getQueryParams()
 loadUsers();
 fillForm(user)
 
 form.onsubmit = handleSubmit;
+
 function loadUsers() {
 
   const json = localStorage.users;
@@ -12,13 +13,17 @@ function loadUsers() {
 
 function handleSubmit() {
   const user = Object.fromEntries(new FormData(form));
+  const accessGranted = check(user);
   return check(user);
 
   if (!accessGranted) {
     alert('incorrect login or password');
   }
-
+  else {
+    localStorage.login = user.login;
+  }
   return accessGranted;
+
 }
 
 function check({ login, password }) {
@@ -45,4 +50,4 @@ function fillForm(data) {
   form.login.value = data.login ?? '';
   form.password.value = data.password ?? '';
 }
-let username = data.login;
+
